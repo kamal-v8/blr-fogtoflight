@@ -23,6 +23,7 @@ from shared import (
 TABLE_NAME = os.environ.get("TABLE_NAME", "")
 SNS_TOPIC_ARN = os.environ.get("SNS_TOPIC_ARN", "")
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+_LOCAL_CACHE: dict[str, Any] = {}
 
 
 def _cors_headers() -> dict[str, str]:
@@ -82,6 +83,11 @@ def _load_snapshot(mode: str = "live") -> dict[str, Any]:
         except Exception as exc:
             print(f"DynamoDB read failed: {exc}")
 
+    if table is None and "snapshot" in _LOCAL_CACHE:
+        cached = _LOCAL_CACHE["snapshot"]
+        if compute_staleness(cached.get("fetched_at", ""))["staleness_minutes"] <= 10:
+            return cached
+
     try:
         snap = fetch_all_points(timeout_sec=5.5)
         if table is not None:
@@ -96,6 +102,8 @@ def _load_snapshot(mode: str = "live") -> dict[str, Any]:
                     }
                 )
             )
+        else:
+            _LOCAL_CACHE["snapshot"] = snap
         return snap
     except Exception as exc:
         print(f"Live fetch failed: {exc}")

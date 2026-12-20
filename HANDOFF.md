@@ -7,26 +7,29 @@
 
 ## 1. Current State (Resume Here)
 
-- **Phase:** UI Overhaul COMPLETE & Visually Verified — Ready for Live AWS Deploy + Public Push!
-- **Last Updated:** 2026-12-20 20:09 IST
-- **Deadline:** **Today — Sunday, December 20, 2026, 23:59 IST** (~3h 50m remaining)
+- **Phase:** Multi-Page Atmospheric Redesign (v3) COMPLETE & Verified — Ready for Live AWS Deploy!
+- **Last Updated:** 2026-12-20 20:40 IST
+- **Deadline:** **Today — Sunday, December 20, 2026, 23:59 IST** (~3h 20m remaining)
 - **Immediate Next Step:**
   1. Deploy live to AWS project `375150810708` (`ap-south-1`):
      ```bash
      PATH="$HOME/.local/bin:$PATH" AWS_PROFILE=winterHacks AWS_REGION=ap-south-1 ./infra/deploy.sh
      ```
-  2. Test live S3 website URL + trigger **1 real SNS email confirmation** (confirm inbox!).
-  3. Create & push **public GitHub repo** (`gh repo create blr-fogtoflight --public --source=. --push`).
-  4. Verify SheerID student status on AWS Builder Center.
-  5. Record **<3-min YouTube demo video** (show live app — note real live **80 m fog forecast for 6 AM**! — replay toggles, SNS email, + AWS Console proof), check link in signed-out browser.
-  6. Submit on `wemakedevs.org/aws/winter` before **23:00 IST**!
+  2. Test live S3 website URL + trigger **1 real SNS email confirmation**.
+  3. Push public GitHub repo (`gh repo create blr-fogtoflight --public --source=. --push`).
+  4. Record **<3-min YouTube demo video** walking `#/` → `#/routes` → `#/forecast` (real **80 m fog** forecast!) → `#/alerts` + AWS Console proof. Verify signed-out link.
+  5. Verify SheerID student status & submit before **23:00 IST**.
 
-### UI Redesign Summary (v2 — Swiss Airport *Signaletik* / Kempegowda T2 Daylight)
-- Replaced dark-neon card soup with a calm warm-stone architectural system (`#F6F4EF` canvas, `#FFFFFF` sheets, `1px` `#E2DDD3` hairlines, locked `#C84B11` signal-vermilion accent, `Instrument Sans` + tabular `IBM Plex Mono`).
-- Instant 3-second hierarchy above the fold: single **Leave-By clock** (`02:59 AM`, countdown, plain-English bypass advice) + stacked 4-row flight facts (`Best route`, `Expected flight delay`, `Reach airport by`, `KIA weather`).
-- Clean expandable route comparison table (with non-wrapping fares & delay-driver chips), 24h SVG chart starting from current IST hour (so `Your flight` `6 AM` pin renders in **Live** mode too!), and clean AWS pipeline list.
-- Verified in real Chromium across desktop (`1440×900`) and mobile (`390×844`) with zero horizontal overflow across `Live` (real **80 m vis** tomorrow `6 AM`!), `Fog surge`, and `Heavy rain`.
-- Local preview servers may still be running: API on `127.0.0.1:8787`, Vite on `127.0.0.1:5173`.
+### v3 Multi-Page Atmospheric Redesign Summary
+- Saved all 8 user reference images in `docs/design-references/` and bundled `app/src/assets/mist-hero.jpg`.
+- Split the single dense dashboard into **4 focused hash-routed pages** (works cleanly on S3 static hosting):
+  - `#/` **Overview** — full-bleed misty intro hero (`Beat the Morning Fog`) explaining app purpose immediately + frosted trip launcher card.
+  - `#/routes` **Routes** — split atmospheric Leave-By rail + 4 expandable corridor cards with proportional delay bars.
+  - `#/forecast` **Forecast** — tall light visibility numeral (`80 m`), 4 minimal stats, smooth amber fog curve + step blue rain bars + flight pin.
+  - `#/alerts` **Alerts** — Amazon SNS email signup + clean 5-step AWS pipeline overview.
+- Added 10-minute in-memory cache in `backend/api_lambda.py` for instant local scenario switching.
+- Fixed mobile frosted nav scrim (no scroll bleed), mobile route `+` grid alignment, unit `nowrap`, rain bar opacity, and non-flashing scenario switches.
+- Verified zero console errors & zero failed requests across all 4 pages at desktop (`1440×900`) and mobile (`390×844`).
 
 ### Completed Artifacts
 - `backend/shared.py` — Live Open-Meteo integration (verified live for Devanahalli/Hebbal/East BLR), coupled fog + rain + wind + Nov 2026 construction risk engine, 10 BLR neighborhoods, 4 corridors, replay modes (`fog_surge`, `rain_spike`), staleness confidence scoring.
@@ -84,6 +87,7 @@
 
 ## 4. Progress Log (Newest First)
 
+- **2026-12-20 20:40 IST** — Rebuilt **BLR FogToFlight** as a **4-page atmospheric app** (`#/`, `#/routes`, `#/forecast`, `#/alerts`) directly inspired by user's 8 saved reference images (`docs/design-references/` + bundled `mist-hero.jpg`). Visually verified every page on desktop (`1440×900`) and mobile (`390×844`), zero console errors, fixed mobile nav scrim / `+` alignment / non-flashing transitions / rain bar opacity / local 10m API cache. Rebuilt (`709ms`), 4/4 tests passing, committed to local git repo (`main`).
 - **2026-12-20 20:09 IST** — Overhauled UI to warm daylight Swiss airport *Signaletik* / Kempegowda T2 system (`Instrument Sans` + tabular `IBM Plex Mono`, single `#C84B11` accent, zero gradients/card soup). Fixed **Live mode 24h timeline bug** (now slices from current IST hour so the `6 AM` `Your flight` pin renders live — catching a **real `80 m` KIA fog forecast**!), visually inspected desktop (`1440×900`) & mobile (`390×844`) screenshots across `Live`, `Fog surge`, and `Heavy rain`, polished wrapping/chevron/pipeline labels, passed 4/4 tests + `vite build` (`681ms`), and committed cleanly to local git repo (`main`).
 - **2026-12-20 16:11 IST** — Completed full **AWS Agent Toolkit** setup for profile **`winterHacks`** (project **`375150810708`**, selected Region **`ap-south-1`**): `aws login` succeeded, `sts get-caller-identity` verified, installed 28 default AWS skills, set `AWS_MCP_PROXY_PROFILES=winterHacks` across all 8 MCP configs, verified `list-available-skills`, and wrote `aws-starter-rules.md` into `AGENTS.md`. Ready to deploy **BLR FogToFlight** live!
 - **2026-12-20 15:24 IST** — Installed **AWS CLI v2.44.5** to `/home/kamal/.local/bin/aws`, added `~/.local/bin` to `~/.bashrc`, configured profile `winterHacks` (`ap-south-1`). Browser `aws login` link expired after 10 min; ready to re-run when user is back at browser.
