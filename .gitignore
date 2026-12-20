@@ -1,0 +1,23 @@
+# Dependencies & builds
+node_modules/
+app/dist/
+app/.vite/
+__pycache__/
+*.pyc
+.venv/
+
+# AWS packaging artifacts
+infra/build/
+infra/packaged.yaml
+*.zip
+
+# Secrets & local env
+.env
+.env.*
+!.env.example
+*.pem
+
+# OS & editors
+.DS_Store
+.vscode/
+.idea/
