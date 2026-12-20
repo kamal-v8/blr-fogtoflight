@@ -44,16 +44,12 @@ flowchart LR
 
 ---
 
-## Core Features
-- **Live Open-Meteo Telemetry (No API Key)** — pulls hourly visibility, temperature, dew-point spread, precipitation/rain, wind & gusts for **Devanahalli (KIA)**, **Hebbal/Ballari Rd**, and **Budigere/Whitefield**.
-- **Coupled Fog + Rain + Construction Risk Engine (`backend/shared.py`)** — combines KIA CAT-III visibility thresholds (`< 125m` takeoff halt, `< 300m` severe), pre-dawn radiation-fog signature (`temp - dew_point`), corridor rain multipliers, and Nov 2026 Hebbal construction penalties.
-- **10 Bengaluru Neighborhoods × 4 Corridors** — compares **Ballari Rd (NH-44)**, **Hennur–Thanisandra–Begur**, **Budigere Cross**, and **BMTC Vayu Vajra (KIAS fixed-fare bus)** with stacked ETA breakdowns.
-- **24-Hour Interactive SVG Fog & Rain Curve** — highlights flight hour and CAT-III critical danger zone.
-- **Freshness & Confidence Badges** — tracks `staleness_minutes` and reading confidence (`high` / `medium` / `low`).
-- **Transparent Replay Modes (for demos & stress tests):**
-  - `Replay: Dec 12 Fog (90m)` — mirrors the Dec 10–12, 2026 radiation fog disruption
-  - `Replay: Heavy Rain (14mm)` — simulates unseasonal Bengaluru rain & Hebbal slowdown
-- **One-Click SNS Wake-Up Alerts** — saves subscription to DynamoDB & triggers real AWS SNS email confirmation.
+## Core Features (4-Page App)
+- **`#/` Overview** — Full-bleed atmospheric misty hero explaining the app immediately + frosted trip launcher with live Leave-By preview.
+- **`#/routes` Routes** — Split Leave-By summary rail + 4 expandable corridor cards (**Ballari Rd NH-44**, **Hennur–Thanisandra–Begur**, **Budigere Cross**, **BMTC Vayu Vajra**) with proportional delay breakdowns across **10 Bengaluru neighborhoods**.
+- **`#/forecast` Forecast** — Expressive visibility numeral, dew-point spread/rain/wind readouts, smooth 24-hour SVG fog curve + step rain bars + flight-hour pin, and concise Fog Care / bypass advisories.
+- **`#/alerts` Alerts** — One-click **Amazon SNS** email wake-up alert signup + 5-step AWS pipeline overview with live health/freshness status.
+- **Live Open-Meteo Telemetry (No API Key)** — pulls hourly visibility, temperature, dew-point spread, precipitation/rain, wind & gusts for **Devanahalli (KIA)**, **Hebbal/Ballari Rd**, and **Budigere/Whitefield**, plus clearly labeled `Fog surge` and `Heavy rain` replay modes.
 
 ---
 
